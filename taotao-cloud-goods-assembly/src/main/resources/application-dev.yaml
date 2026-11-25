@@ -104,7 +104,7 @@ arthas:
 
 dubbo:
   scan:
-    base-packages: com.taotao.cloud.goods.interfaces.dubbo
+    base-packages: com.taotao.cloud.goods.interfaces.rpc.command,com.taotao.cloud.goods.interfaces.rpc.query
   application:
     name: ${spring.application.name}     #当前应用名称
     compiler: javassist     #Java字节码编译器，用于动态类的生成，可选：jdk或javassist
@@ -136,7 +136,7 @@ dubbo:
       nacos.retry: 1
       nacos.retry-wait: 1000
       nacos.check: false
-      register-ip: ${remote-ip}
+      #register-ip: ${remote-ip}
     timeout: 15000
     username: nacos
     password: nacos
@@ -148,7 +148,7 @@ dubbo:
     use-as-config-center: false
     use-as-metadata-center: false
   protocol:
-    host: ${remote-ip}
+    #host: ${remote-ip}
     name: tri
     port: 50053
     ssl-enabled: false
@@ -162,7 +162,7 @@ dubbo:
     threads: 20
     queues: 200
   provider:
-    host: ${remote-ip}
+    #host: ${remote-ip}
     timeout: 3000
     version: ${ttcVersion}
     threads: 500
@@ -1363,6 +1363,7 @@ logging:
     org.apache.kafka.clients.consumer: error
     org.apache.kafka.clients.Metadata: error
     org.apache.kafka.common.utils.AppInfoParser: error
+    com.alibaba.cloud.sentinel.endpoint.SentinelHealthIndicator: off
     # hibernate log org.apache.kafka.clients.consumer
     #org.hibernate.SQL: debug
     #org.hibernate.type: info

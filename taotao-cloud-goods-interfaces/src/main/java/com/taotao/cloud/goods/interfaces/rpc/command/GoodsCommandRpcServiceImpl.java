@@ -25,6 +25,7 @@ import com.taotao.cloud.goods.api.rpc.dto.response.CreateGoodsRpcResponse;
 import com.taotao.cloud.goods.api.rpc.dto.response.GoodsRpcResponse;
 import lombok.RequiredArgsConstructor;
 //import org.apache.dubbo.config.annotation.DubboService;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Service;
 
 /**
@@ -34,8 +35,8 @@ import org.springframework.stereotype.Service;
  * @version 2021.10
  * @since 2021-10-09 20:26:36
  */
-//@DubboService(interfaceClass = GoodsCommandRpcService.class, validation = "true")
-@Service
+//@Service
+@DubboService(interfaceClass = GoodsCommandRpcService.class, validation = "true")
 @RequiredArgsConstructor
 public class GoodsCommandRpcServiceImpl implements GoodsCommandRpcService {
 
