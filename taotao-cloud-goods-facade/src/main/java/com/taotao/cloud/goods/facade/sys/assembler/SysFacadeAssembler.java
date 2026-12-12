@@ -20,6 +20,8 @@ import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclReq;
 import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
 import com.taotao.cloud.sys.api.internal.dto.query.DictApiQuery;
 import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
+import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
+import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.factory.Mappers;
@@ -41,6 +43,8 @@ public interface SysFacadeAssembler {
     SysFacadeAssembler INSTANCE = Mappers.getMapper(SysFacadeAssembler.class);
 
 	DictAclRes toRes(DictApiResponse dictApiResponse);
+	DictAclRes toRes( DictRpcResponse dictApiResponse);
 
 	DictApiQuery toQuery(DictAclReq dictAclReq);
+	DictRpcQuery toRpcQuery(DictAclReq dictAclReq);
 }

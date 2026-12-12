@@ -91,6 +91,7 @@ redisson:
     database: 3     #尝试连接的数据库编号。
     dns_monitoring_interval: 5000     #用来指定检查节点DNS变化的时间间隔。使用的时候应该确保JVM里的DNS数据的缓存时间保持在足够低的范围才有意义。用-1来禁用该功能。
 
+
 arthas:
   # telnetPort、httpPort为 -1 ，则不listen telnet端口，为 0 ，则随机telnet端口
   # 如果是防止一个机器上启动多个 arthas端口冲突。可以配置为随机端口，或者配置为 -1，并且通过tunnel server来使用arthas。
@@ -113,7 +114,7 @@ dubbo:
     architecture: china
     organization: taotao-cloud
     metadata-type: remote
-    environment: product
+    #environment: product
     qos-port: 20883     #禁用qos同一台集群可能会有端口冲突现象
     qos-enable: false
     qos-accept-foreign-ip: true
@@ -182,14 +183,14 @@ dubbo:
     version: ${ttcVersion}
     threads: 100
     retries: 3
-    async: true
+    async: false
     connections: 200
     owner: 981376577
     actives: 10
     cluster: failover
     validation: true
     #group: taotao-cloud-dev
-    filter: -connectivity
+    #filter: -connectivity
   module:
     name: ${spring.application.name}
     version: ${ttcVersion}
@@ -405,7 +406,8 @@ rocketmq:
 spring:
   grpc:
     server:
-      port: 9099
+      address: 0.0.0.0
+      port: 19092
       enabled: true
       servlet:
         enabled: false
@@ -413,7 +415,7 @@ spring:
       enabled: true
       channel:
         local:
-          target: static://localhost:9092
+          target: static://localhost:19092
           keepalive:
             timeout: 60s
           idle:
@@ -481,7 +483,7 @@ spring:
     suffix: .html
     encoding: UTF-8
     cache: false
-    check-template: true
+    check-template: false
   main:
     allow-circular-references: false
     allow-bean-definition-overriding: false
@@ -489,13 +491,14 @@ spring:
     register-shutdown-hook: true
     cloud-platform: none
     web-application-type: servlet
+    log-startup-info: true
   application:
     name: taotao-cloud-goods
     admin:
       enabled: true
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
-    time-zone: GMT+8
+    time-zone: Asia/Shanghai
   web:
     resources:
       # pro环境关闭
@@ -858,7 +861,7 @@ spring:
         dashboard: ${remote-ip}:8858
         port: 8712
       metric:
-        file-single-size: 1024 * 1024 * 50
+        file-single-size: 52428800
         file-total-count: 10
       flow:
         cold-factor: 3
@@ -939,7 +942,7 @@ spring:
 #              sync: true
 #      kafka:
 #        binder:
-#          brokers: ${remote-ip}:9092
+#          brokers: ${remote-ip}:19092
 #          auto-create-topics: true
 #        bindings:
 #          order-output:

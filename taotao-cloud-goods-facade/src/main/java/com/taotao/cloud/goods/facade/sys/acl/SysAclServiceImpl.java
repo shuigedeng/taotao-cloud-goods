@@ -28,6 +28,8 @@ import com.taotao.cloud.goods.facade.sys.assembler.SysFacadeAssembler;
 import com.taotao.cloud.goods.facade.sys.invoker.SysInvoker;
 import com.taotao.cloud.sys.api.internal.dto.query.DictApiQuery;
 import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
+import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
+import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -48,13 +50,20 @@ public class SysAclServiceImpl extends AclBaseService implements SysAclService, 
 	@Override
 	public DictAclRes queryByCode(DictAclReq dictAclReq) {
 
-		Request<DictApiQuery> request = Request.from(facadeAssembler.toQuery(dictAclReq));
+//		Request<DictApiQuery> request = Request.from(facadeAssembler.toQuery(dictAclReq));
+//		request.setBizNo("1111");
+//		request.setOrderNo("1111");
+//
+//		GatewayResponse<DictApiResponse> response = sysInvoker.queryByCode(makeRequest(request));
+		dictAclReq.setCode("aaaaa");
+
+		Request<DictRpcQuery> request = Request.from(facadeAssembler.toRpcQuery(dictAclReq));
 		request.setBizNo("1111");
 		request.setOrderNo("1111");
 
-		GatewayResponse<DictApiResponse> response = sysInvoker.queryByCode(makeRequest(request));
+		GatewayResponse<DictRpcResponse> response = sysInvoker.query(makeRequest(request));
 
-		DictApiResponse result = this.getResult(response);
+		DictRpcResponse result = this.getResult(response);
 
 		return facadeAssembler.toRes(result);
 	}
