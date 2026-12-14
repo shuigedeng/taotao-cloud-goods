@@ -8,7 +8,7 @@ dependencies {
     api "com.fasterxml.jackson.core:jackson-annotations"
     api "io.swagger.core.v3:swagger-annotations"
     api "io.swagger.core.v3:swagger-models"
-    api "io.swagger.core.v3:swagger-core"
+
 
     api "org.jspecify:jspecify"
 
