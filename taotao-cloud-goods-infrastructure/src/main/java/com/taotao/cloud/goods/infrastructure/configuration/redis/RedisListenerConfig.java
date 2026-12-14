@@ -28,7 +28,7 @@ import org.springframework.context.annotation.Configuration;
  * @version 2022.03
  * @since 2022/01/17 16:12
  */
-@Configuration
+@Configuration(proxyBeanMethods = false)
 public class RedisListenerConfig {
 
     // @Bean

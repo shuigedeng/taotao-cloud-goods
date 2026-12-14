@@ -26,7 +26,7 @@ import java.util.Set;
  * @version 2022.05
  * @since 2026/1/10
  */
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @Import(HttpExchangeConfig.SysServiceRegistrar.class)
 public class HttpExchangeConfig {
 

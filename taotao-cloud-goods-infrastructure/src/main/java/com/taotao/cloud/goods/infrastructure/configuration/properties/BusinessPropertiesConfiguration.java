@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
  * @version 2022.05
  * @since 2026/8/29
  */
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties({
 	ChannelProperties.class,
 	GoodsProperties.class,
