@@ -166,8 +166,8 @@ dubbo:
     #host: ${remote-ip}
     timeout: 3000
     version: ${ttcVersion}
+    group: taotao-cloud-goods
     threads: 500
-    #group: taotao-cloud-goods-dev
     #delay: 3000     #延时注册服务（毫秒）
     retries: 3
     loadbalance: shortestresponse
@@ -178,9 +178,10 @@ dubbo:
     threadname: taotao-cloud-goods-dubbo-provider-executor
   consumer:
     check: false
+    version: ${ttcVersion}
+    #group: taotao-cloud-dev
     timeout: 3000
     loadbalance: shortestresponse
-    version: ${ttcVersion}
     threads: 100
     retries: 3
     async: false
@@ -189,7 +190,6 @@ dubbo:
     actives: 10
     cluster: failover
     validation: true
-    #group: taotao-cloud-dev
     #filter: -connectivity
   module:
     name: ${spring.application.name}

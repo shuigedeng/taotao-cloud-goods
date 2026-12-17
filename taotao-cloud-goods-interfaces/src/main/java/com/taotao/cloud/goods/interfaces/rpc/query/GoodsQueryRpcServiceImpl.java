@@ -24,7 +24,9 @@ import com.taotao.cloud.goods.api.rpc.query.GoodsQueryRpcService;
 import com.taotao.cloud.goods.application.service.query.GoodsQueryService;
 import lombok.RequiredArgsConstructor;
 //import org.apache.dubbo.config.annotation.DubboService;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Service;
+
 
 /**
  * DictServiceImpl
@@ -33,16 +35,15 @@ import org.springframework.stereotype.Service;
  * @version 2021.10
  * @since 2021-10-09 20:26:36
  */
-//@DubboService(interfaceClass = GoodsQueryRpcService.class, validation = "true")
-@Service
 @RequiredArgsConstructor
+@DubboService(interfaceClass = GoodsQueryRpcService.class, validation = "true")
 public class GoodsQueryRpcServiceImpl implements GoodsQueryRpcService {
 
 	private final GoodsQueryService goodsQueryService;
 
-    @Override
-    public Response<GoodsRpcResponse> queryGoods(Request<GoodsRpcQuery> request) {
+	@Override
+	public Response<GoodsRpcResponse> queryGoods(Request<GoodsRpcQuery> request) {
 		GoodsRpcResponse response = goodsQueryService.queryGoods(request.getOrder());
-        return Response.from(response);
-    }
+		return Response.from(response);
+	}
 }

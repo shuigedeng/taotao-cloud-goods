@@ -3,14 +3,12 @@ description = "商品中心api"
 apply plugin: "com.google.protobuf"
 
 dependencies {
+    api "org.jspecify:jspecify"
     api "jakarta.validation:jakarta.validation-api"
     api "jakarta.annotation:jakarta.annotation-api"
     api "com.fasterxml.jackson.core:jackson-annotations"
     api "io.swagger.core.v3:swagger-annotations"
     api "io.swagger.core.v3:swagger-models"
-
-
-    api "org.jspecify:jspecify"
 
     //https://search.maven.org/artifact/com.google.protobuf/protobuf-java
     api "com.google.protobuf:protobuf-java:4.36.2"

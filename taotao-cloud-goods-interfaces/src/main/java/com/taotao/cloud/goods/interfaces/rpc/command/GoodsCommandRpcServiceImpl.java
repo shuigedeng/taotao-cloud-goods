@@ -35,9 +35,8 @@ import org.springframework.stereotype.Service;
  * @version 2021.10
  * @since 2021-10-09 20:26:36
  */
-//@Service
-@DubboService(interfaceClass = GoodsCommandRpcService.class, validation = "true")
 @RequiredArgsConstructor
+@DubboService(interfaceClass = GoodsCommandRpcService.class, validation = "true")
 public class GoodsCommandRpcServiceImpl implements GoodsCommandRpcService {
 
 	@Override
