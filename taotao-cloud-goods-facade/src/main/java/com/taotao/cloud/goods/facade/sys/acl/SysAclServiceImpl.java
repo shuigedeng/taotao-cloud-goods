@@ -16,7 +16,6 @@
 
 package com.taotao.cloud.goods.facade.sys.acl;
 
-import com.taotao.boot.client.gateway.model.GatewayRequest;
 import com.taotao.boot.client.gateway.service.GatewayRemoteCallBaseService;
 import com.taotao.boot.common.model.request.Request;
 import com.taotao.boot.ddd.acl.AclBaseService;
@@ -26,8 +25,6 @@ import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
 import com.taotao.cloud.goods.application.acl.sys.service.SysAclService;
 import com.taotao.cloud.goods.facade.sys.assembler.SysFacadeAssembler;
 import com.taotao.cloud.goods.facade.sys.invoker.SysInvoker;
-import com.taotao.cloud.sys.api.internal.dto.query.DictApiQuery;
-import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
 import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
 import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import lombok.RequiredArgsConstructor;
@@ -61,7 +58,7 @@ public class SysAclServiceImpl extends AclBaseService implements SysAclService, 
 		request.setBizNo("1111");
 		request.setOrderNo("1111");
 
-		GatewayResponse<DictRpcResponse> response = sysInvoker.query(makeRequest(request));
+		GatewayResponse<DictRpcResponse> response = sysInvoker.queryWithRpc(makeRequest(request));
 
 		DictRpcResponse result = this.getResult(response);
 

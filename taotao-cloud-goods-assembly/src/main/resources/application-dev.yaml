@@ -422,6 +422,14 @@ spring:
             timeout: 60s
           health:
             enabled: false
+        sys:
+          target: static://localhost:19091
+          keepalive:
+            timeout: 60s
+          idle:
+            timeout: 60s
+          health:
+            enabled: false
         #laokou-common-grpc:
         #  address: discovery://laokou-common-grpc
         #  enable-keep-alive: true
