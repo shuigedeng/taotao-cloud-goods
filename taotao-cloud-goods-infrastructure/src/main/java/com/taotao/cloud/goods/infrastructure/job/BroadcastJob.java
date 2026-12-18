@@ -39,9 +39,6 @@ public class BroadcastJob implements EveryHourExecute {
      */
     private final CommodityCommandService commodityService;
 
-    /**
-     * 执行
-     */
     @Override
     public void execute() {
         // 同步直播商品状态

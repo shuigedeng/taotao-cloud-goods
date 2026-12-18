@@ -19,6 +19,7 @@ package com.taotao.cloud.goods.infrastructure.configuration.initializer;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
@@ -31,7 +32,7 @@ import java.util.Map;
  * @version 2022.04
  * @since 2022-04-28 11:54:02
  */
-@Component
+@Configuration(proxyBeanMethods = false)
 @AllArgsConstructor
 public class SensitiveWordsInitializer implements ApplicationRunner {
 //private final RocketMQClientTemplate rocketMQClientTemplate;

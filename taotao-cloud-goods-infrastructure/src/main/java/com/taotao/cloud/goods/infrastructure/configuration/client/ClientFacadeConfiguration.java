@@ -27,22 +27,30 @@ import java.util.Set;
  * @since 2026/1/10
  */
 @Configuration(proxyBeanMethods = false)
-@Import(HttpExchangeConfig.SysServiceRegistrar.class)
-public class HttpExchangeConfig {
+@Import(ClientFacadeConfiguration.SysServiceRegistrar.class)
+public class ClientFacadeConfiguration {
+
+
+	public static final String SYS_GROUP = "taotao-cloud-sys";
+	public static final String STACKOVERFLOW_GROUP = "stackoverflow";
+	public static final String GITHUB_GROUP = "github";
 
 	public static class SysServiceRegistrar extends AbstractHttpServiceRegistrar {
 
 		@Override
-		protected void registerHttpServices( GroupRegistry registry, AnnotationMetadata importingClassMetadata ) {
+		protected void registerHttpServices(GroupRegistry registry, AnnotationMetadata importingClassMetadata) {
 			Set<String> annotationTypes = importingClassMetadata.getAnnotationTypes();
 
-			registry.forGroup("taotao-cloud-sys")
+			registry
+				.forGroup(SYS_GROUP)
 				.detectInBasePackages("com.taotao.cloud.sys.api.internal");
 
-			registry.forGroup("stackoverflow")
+			registry
+				.forGroup(STACKOVERFLOW_GROUP)
 				.detectInBasePackages("com.taotao.cloud.goods.facade.stackoverflow");
 
-			registry.forGroup("github")
+			registry
+				.forGroup(GITHUB_GROUP)
 				.detectInBasePackages("com.taotao.cloud.goods.facade.github");
 		}
 	}
@@ -58,12 +66,11 @@ public class HttpExchangeConfig {
 	public RestClientCustomizer restClientCustomizer() {
 		return new RestClientCustomizer() {
 			@Override
-			public void customize( RestClient.Builder restClientBuilder ) {
+			public void customize(RestClient.Builder restClientBuilder) {
 
 			}
 		};
 	}
-
 
 
 	/**
@@ -74,8 +81,9 @@ public class HttpExchangeConfig {
 	 * @since 2022.03
 	 */
 	@Bean
-	public RestClientHttpServiceGroupConfigurer sysGroupConfigurer( OpenTelemetry openTelemetry ) {
+	public RestClientHttpServiceGroupConfigurer sysGroupConfigurer(OpenTelemetry openTelemetry) {
 		return groups -> {
+
 			// 1. 为所有组应用通用配置
 			//groups.forEachClient((group, builder) -> {
 			//	builder
@@ -90,8 +98,8 @@ public class HttpExchangeConfig {
 
 			// GitHub 组特定配置
 			groups
-				.filterByName("taotao-cloud-sys")
-				.forEachClient(( group, builder ) -> {
+				.filterByName(SYS_GROUP)
+				.forEachClient((group, builder) -> {
 					String name = group.name();
 
 					builder
@@ -99,7 +107,7 @@ public class HttpExchangeConfig {
 						.defaultHeader("Authorization", "Bearer 1111")
 						.requestInterceptor(new LogClientHttpRequestInterceptor())
 						.requestInterceptor(new TraceClientHttpRequestInterceptor(openTelemetry))
-						.defaultStatusHandler(HttpStatusCode::isError, ( request, response ) -> {
+						.defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {
 							// 自定义错误处理
 							String errorBody = new String(response.getBody().readAllBytes());
 							throw new ServiceCallException(
@@ -123,13 +131,14 @@ public class HttpExchangeConfig {
 	public RestClientHttpServiceGroupConfigurer githubGroupConfigurer() {
 		return groups -> {
 			groups
-				.filterByName("github")
-				.forEachClient(( group, builder ) -> {
+				.filterByName(GITHUB_GROUP)
+				.forEachClient((group, builder) -> {
 					String name = group.name();
 
 					builder
 						//.baseUrl("lb://taotao-cloud-sys")
-						.defaultStatusHandler(HttpStatusCode::isError, ( request, response ) -> {
+						.requestInterceptor(new LogClientHttpRequestInterceptor())
+						.defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {
 							// 自定义错误处理
 							String errorBody = new String(response.getBody().readAllBytes());
 							throw new ServiceCallException(
@@ -153,14 +162,15 @@ public class HttpExchangeConfig {
 	public RestClientHttpServiceGroupConfigurer stackoverflowGroupConfigurer() {
 		return groups -> {
 			groups
-				.filterByName("stackoverflow")
-				.forEachClient(( group, builder ) -> {
+				.filterByName(STACKOVERFLOW_GROUP)
+				.forEachClient((group, builder) -> {
 					String name = group.name();
 
 					builder
 						//.baseUrl("lb://taotao-cloud-sys")
 						//.defaultHeader("Authorization", "Bearer 1111")
-						.defaultStatusHandler(HttpStatusCode::isError, ( request, response ) -> {
+						.requestInterceptor(new LogClientHttpRequestInterceptor())
+						.defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {
 							// 自定义错误处理
 							String errorBody = new String(response.getBody().readAllBytes());
 							throw new ServiceCallException(

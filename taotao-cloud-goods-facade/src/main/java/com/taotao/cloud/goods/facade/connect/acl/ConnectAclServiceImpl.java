@@ -1,8 +1,8 @@
 package com.taotao.cloud.goods.facade.connect.acl;
 
 import com.taotao.boot.ddd.acl.AclBaseService;
-import com.taotao.cloud.goods.application.acl.connect.dto.req.ConnectAclReq;
-import com.taotao.cloud.goods.application.acl.connect.dto.res.ConnectAclRes;
+import com.taotao.cloud.goods.application.acl.connect.dto.req.ConnectAclRequest;
+import com.taotao.cloud.goods.application.acl.connect.dto.res.ConnectAclResponse;
 import com.taotao.cloud.goods.application.acl.connect.service.ConnectAclService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service;
 public class ConnectAclServiceImpl extends AclBaseService implements ConnectAclService {
 
     @Override
-    public ConnectAclRes connect(ConnectAclReq connectAclReq) {
+    public ConnectAclResponse connect(ConnectAclRequest connectAclRequest) {
         return null;
     }
 }

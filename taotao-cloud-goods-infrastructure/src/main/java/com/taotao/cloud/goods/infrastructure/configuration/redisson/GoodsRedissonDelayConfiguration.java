@@ -42,7 +42,7 @@ import org.springframework.messaging.handler.annotation.Payload;
  * @since 2022-04-28 11:53:44
  */
 @Configuration(proxyBeanMethods = false)
-public class RedissonDelayApplication {
+public class GoodsRedissonDelayConfiguration {
 
     /**
      * redissonQueue 方法

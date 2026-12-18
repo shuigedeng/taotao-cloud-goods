@@ -14,7 +14,10 @@ import org.springframework.context.annotation.Configuration;
  */
 @Data
 @ConfigurationProperties(prefix = "taotao.cloud.goods.link")
-
+@Configuration(proxyBeanMethods = false)
+@EnableConfigurationProperties({
+	LinkProperties.class,
+})
 public class LinkProperties {
 private String link;
 }

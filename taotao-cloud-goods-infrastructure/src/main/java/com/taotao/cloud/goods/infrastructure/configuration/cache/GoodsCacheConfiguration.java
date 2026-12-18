@@ -14,18 +14,21 @@
  * limitations under the License.
  */
 
-package com.taotao.cloud.goods.infrastructure.configuration.logbook;
+package com.taotao.cloud.goods.infrastructure.configuration.cache;
+
+import org.springframework.context.annotation.Configuration;
 
 /**
- * Logbook 日志配置类
+ * 缓存配置类
  * <p>
- * 商品模块的 HTTP 请求/响应日志配置
+ * 商品模块的缓存相关配置
  * </p>
  *
  * @author shuigedeng
  * @version 2026.04
  * @since 2025-12-19 09:30:45
  */
-public class LogbookConfig {
+@Configuration(proxyBeanMethods = false)
+public class GoodsCacheConfiguration {
 
 }

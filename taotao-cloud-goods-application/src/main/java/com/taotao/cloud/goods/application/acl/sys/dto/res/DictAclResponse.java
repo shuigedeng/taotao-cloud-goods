@@ -14,7 +14,7 @@ import lombok.ToString;
 @Setter
 @Getter
 @ToString
-public class DictAclRes {
+public class DictAclResponse {
 
     private Long id;
 

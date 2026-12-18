@@ -16,7 +16,7 @@ import lombok.ToString;
 @Setter
 @Getter
 @ToString
-public class DictAclReq {
+public class DictAclRequest {
 
     private String code;
 

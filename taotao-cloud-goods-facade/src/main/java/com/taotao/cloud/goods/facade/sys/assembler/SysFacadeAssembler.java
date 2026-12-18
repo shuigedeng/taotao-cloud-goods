@@ -16,8 +16,8 @@
 
 package com.taotao.cloud.goods.facade.sys.assembler;
 
-import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclReq;
-import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
+import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclRequest;
+import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclResponse;
 import com.taotao.cloud.sys.api.internal.dto.query.DictApiQuery;
 import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
 import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
@@ -42,9 +42,9 @@ public interface SysFacadeAssembler {
     /** 实例 */
     SysFacadeAssembler INSTANCE = Mappers.getMapper(SysFacadeAssembler.class);
 
-	DictAclRes toRes(DictApiResponse dictApiResponse);
-	DictAclRes toRes( DictRpcResponse dictApiResponse);
+	DictAclResponse toRes(DictApiResponse dictApiResponse);
+	DictAclResponse toRes(DictRpcResponse dictApiResponse);
 
-	DictApiQuery toQuery(DictAclReq dictAclReq);
-	DictRpcQuery toRpcQuery(DictAclReq dictAclReq);
+	DictApiQuery toQuery(DictAclRequest dictAclRequest);
+	DictRpcQuery toRpcQuery(DictAclRequest dictAclRequest);
 }

@@ -14,18 +14,21 @@
  * limitations under the License.
  */
 
-package com.taotao.cloud.goods.infrastructure.configuration.roketmq;
+package com.taotao.cloud.goods.infrastructure.configuration.logbook;
+
+import org.springframework.context.annotation.Configuration;
 
 /**
- * RocketMQ 配置类
+ * Logbook 日志配置类
  * <p>
- * 商品模块的 RocketMQ 消息队列相关配置
+ * 商品模块的 HTTP 请求/响应日志配置
  * </p>
  *
  * @author shuigedeng
  * @version 2026.04
  * @since 2025-12-19 09:30:45
  */
-public class RocketmqConfig {
+@Configuration(proxyBeanMethods = false)
+public class LogbookConfiguration {
 
 }

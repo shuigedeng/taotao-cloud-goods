@@ -17,11 +17,11 @@
 package com.taotao.cloud.goods.application.acl.sys.service;
 
 
-import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclReq;
-import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
+import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclRequest;
+import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclResponse;
 
 public interface SysAclService {
 
-	DictAclRes queryByCode(DictAclReq dictAclReq);
+	DictAclResponse queryByCode(DictAclRequest dictAclRequest);
 
 }

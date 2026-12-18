@@ -1,5 +1,7 @@
 package com.taotao.cloud.goods.infrastructure.configuration.groovy;
 
+import org.springframework.context.annotation.Configuration;
+
 /**
  * Groovy 脚本配置类
  * <p>
@@ -10,6 +12,7 @@ package com.taotao.cloud.goods.infrastructure.configuration.groovy;
  * @version 2026.04
  * @since 2025-12-19 09:30:45
  */
-public class GroovyConfig {
+@Configuration(proxyBeanMethods = false)
+public class GroovyConfiguration {
 
 }

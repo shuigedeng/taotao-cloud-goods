@@ -34,16 +34,19 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SysInvoker {
 
+	//内部api调用
     private final DictQueryApi dictQueryApi;
 
+	//grpc调用
     private final DictQueryGrpcServiceGrpc.DictQueryGrpcServiceBlockingStub dictQueryGrpcServiceBlockingStub;
 
+	//rpc dubbo调用
     @DubboReference(group = "taotao-cloud-sys", version = "${dubbo.consumer.version}", check = false )
     private DictQueryRpcService dictQueryRpcService;
 
     public GatewayResponse<DictApiResponse> queryWithApi(GatewayRequest<Request<DictApiQuery>> gatewayRequest ) {
         return new GatewayInvokeBuilder<Request<DictApiQuery>, DictApiResponse>()
-                .description("sys系统-字典信息查询")
+                .description("sys系统-API字典信息查询")
                 .gatewayRouter(dictQueryApi::query)
                 .addLast(RemoteCallExceptionInterceptor.getInstance())
                 .addLast(SysInterceptor.getInstance())
@@ -52,10 +55,8 @@ public class SysInvoker {
     }
 
 	public GatewayResponse<DictRpcResponse> queryWithRpc(GatewayRequest<Request<DictRpcQuery>> gatewayRequest ) {
-		com.taotao.cloud.sys.api.grpc.dto.query.DictGrpcQuery request = DictGrpcQuery.newBuilder().setCode("1123").build();
-		DictGrpcResponse dictGrpcResponse = dictQueryGrpcServiceBlockingStub.queryByCode(request);
 		return new GatewayInvokeBuilder<Request<DictRpcQuery>, DictRpcResponse>()
-			.description("sys系统-字典信息查询")
+			.description("sys系统-RPC字典信息查询")
 			.gatewayRouter(dictQueryRpcService::query)
 			.addLast(RemoteCallExceptionInterceptor.getInstance())
 			.addLast(SysInterceptor.getInstance())
@@ -65,7 +66,7 @@ public class SysInvoker {
 
 	public GatewayResponse<DictGrpcResponse> queryWithGrpc(GatewayRequest<DictGrpcQuery> gatewayRequest ) {
 		return new GatewayInvokeBuilder<DictGrpcQuery, DictGrpcResponse>()
-			.description("sys系统-字典信息查询")
+			.description("sys系统-GRPC字典信息查询")
 			.gatewayRouter(dictQueryGrpcServiceBlockingStub::queryByCode)
 			.addLast(RemoteCallExceptionInterceptor.getInstance())
 			.addLast(SysInterceptor.getInstance())

@@ -14,18 +14,21 @@
  * limitations under the License.
  */
 
-package com.taotao.cloud.goods.infrastructure.configuration.cache;
+package com.taotao.cloud.goods.infrastructure.configuration.kafka;
+
+import org.springframework.context.annotation.Configuration;
 
 /**
- * 缓存配置类
+ * Kafka 配置类
  * <p>
- * 商品模块的缓存相关配置
+ * 商品模块的 Kafka 消息队列相关配置
  * </p>
  *
  * @author shuigedeng
  * @version 2026.04
  * @since 2025-12-19 09:30:45
  */
-public class CacheConfig {
+@Configuration(proxyBeanMethods = false)
+public class GoodsKafkaConfiguration {
 
 }

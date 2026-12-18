@@ -1,7 +1,7 @@
 package com.taotao.cloud.goods.facade.credit.acl;
 
-import com.taotao.cloud.goods.application.acl.credit.dto.req.CreditAclReq;
-import com.taotao.cloud.goods.application.acl.credit.dto.res.CreditAclRes;
+import com.taotao.cloud.goods.application.acl.credit.dto.req.CreditAclRequest;
+import com.taotao.cloud.goods.application.acl.credit.dto.res.CreditAclResponse;
 import com.taotao.cloud.goods.application.acl.credit.service.CreditAclService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 public class CreditAclServiceImpl implements CreditAclService {
 
     @Override
-    public CreditAclRes credit(CreditAclReq creditAclReq) {
+    public CreditAclResponse credit(CreditAclRequest creditAclRequest) {
         return null;
     }
 }

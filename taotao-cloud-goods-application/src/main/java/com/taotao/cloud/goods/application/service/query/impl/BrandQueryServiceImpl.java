@@ -17,8 +17,8 @@
 package com.taotao.cloud.goods.application.service.query.impl;
 
 import com.taotao.boot.common.model.result.PageResult;
-import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclReq;
-import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
+import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclRequest;
+import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclResponse;
 import com.taotao.cloud.goods.application.acl.sys.service.SysAclService;
 import com.taotao.cloud.goods.application.dto.brand.query.BrandPageQuery;
 import com.taotao.cloud.goods.application.dto.brand.result.BrandResult;
@@ -55,7 +55,7 @@ public class BrandQueryServiceImpl implements BrandQueryService {
 		BrandResult result = brandQueryPort.queryDetail(id);
 
 		try {
-			DictAclRes dictAclRes = sysAclService.queryByCode(DictAclReq.builder().code("123").build());
+			DictAclResponse dictAclResponse = sysAclService.queryByCode(DictAclRequest.builder().code("123").build());
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}

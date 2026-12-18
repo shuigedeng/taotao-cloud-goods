@@ -1,9 +1,9 @@
 package com.taotao.cloud.goods.application.acl.credit.service;
 
 
-import com.taotao.cloud.goods.application.acl.credit.dto.req.CreditAclReq;
-import com.taotao.cloud.goods.application.acl.credit.dto.res.CreditAclRes;
+import com.taotao.cloud.goods.application.acl.credit.dto.req.CreditAclRequest;
+import com.taotao.cloud.goods.application.acl.credit.dto.res.CreditAclResponse;
 
 public interface CreditAclService {
-	CreditAclRes credit(CreditAclReq creditAclReq);
+	CreditAclResponse credit(CreditAclRequest creditAclRequest);
 }

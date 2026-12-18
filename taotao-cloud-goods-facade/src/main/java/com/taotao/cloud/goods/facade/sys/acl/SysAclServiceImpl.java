@@ -16,19 +16,28 @@
 
 package com.taotao.cloud.goods.facade.sys.acl;
 
+import cn.hutool.core.thread.AsyncUtil;
 import com.taotao.boot.client.gateway.service.GatewayRemoteCallBaseService;
 import com.taotao.boot.common.model.request.Request;
 import com.taotao.boot.ddd.acl.AclBaseService;
 import com.taotao.boot.client.gateway.model.GatewayResponse;
-import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclReq;
-import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclRes;
+import com.taotao.cloud.goods.application.acl.sys.dto.req.DictAclRequest;
+import com.taotao.cloud.goods.application.acl.sys.dto.res.DictAclResponse;
 import com.taotao.cloud.goods.application.acl.sys.service.SysAclService;
 import com.taotao.cloud.goods.facade.sys.assembler.SysFacadeAssembler;
 import com.taotao.cloud.goods.facade.sys.invoker.SysInvoker;
+import com.taotao.cloud.sys.api.grpc.dto.query.DictGrpcQuery;
+import com.taotao.cloud.sys.api.grpc.dto.response.DictGrpcResponse;
+import com.taotao.cloud.sys.api.internal.dto.query.DictApiQuery;
+import com.taotao.cloud.sys.api.internal.dto.query.DictApiQueryBuilder;
+import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
 import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
 import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * SysAclServiceImpl
@@ -45,22 +54,38 @@ public class SysAclServiceImpl extends AclBaseService implements SysAclService, 
 	private final SysInvoker sysInvoker;
 
 	@Override
-	public DictAclRes queryByCode(DictAclReq dictAclReq) {
+	public DictAclResponse queryByCode(DictAclRequest dictAclRequest) {
 
 //		Request<DictApiQuery> request = Request.from(facadeAssembler.toQuery(dictAclReq));
 //		request.setBizNo("1111");
 //		request.setOrderNo("1111");
 //
 //		GatewayResponse<DictApiResponse> response = sysInvoker.queryByCode(makeRequest(request));
-		dictAclReq.setCode("aaaaa");
+		dictAclRequest.setCode("1111");
 
-		Request<DictRpcQuery> request = Request.from(facadeAssembler.toRpcQuery(dictAclReq));
+		Request<DictRpcQuery> request = Request.from(facadeAssembler.toRpcQuery(dictAclRequest));
 		request.setBizNo("1111");
 		request.setOrderNo("1111");
+
+		Request<DictApiQuery> apiRequest = Request.from(DictApiQueryBuilder.builder().code("123").build());
+		GatewayResponse<DictApiResponse> dictApiResponse = sysInvoker.queryWithApi(makeRequest(apiRequest));
+
+		DictGrpcQuery grpcRequest = DictGrpcQuery.newBuilder().setCode("123").build();
+		GatewayResponse<DictGrpcResponse> dictGrpcResponse = sysInvoker.queryWithGrpc(makeRequest(grpcRequest));
 
 		GatewayResponse<DictRpcResponse> response = sysInvoker.queryWithRpc(makeRequest(request));
 
 		DictRpcResponse result = this.getResult(response);
+
+//		CompletableFuture<GatewayResponse<DictApiResponse>> f1 = CompletableFuture.supplyAsync(
+//				() -> sysInvoker.queryWithApi(makeRequest(apiRequest))
+//			)
+//			.orTimeout(5000, TimeUnit.MILLISECONDS)
+//			.exceptionally(ex -> new GatewayResponse<>());
+//
+//		AsyncUtil.waitAll(f1);
+//
+//		GatewayResponse<DictApiResponse> join = f1.join();
 
 		return facadeAssembler.toRes(result);
 	}
