@@ -13,11 +13,8 @@ import org.springframework.context.annotation.Configuration;
  * @since 2025-12-19 09:30:45
  */
 @Data
-@ConfigurationProperties(prefix = "taotao.cloud.goods.link")
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties({
-	LinkProperties.class,
-})
+@ConfigurationProperties(prefix = "taotao.cloud.goods.link")
 public class LinkProperties {
 private String link;
 }

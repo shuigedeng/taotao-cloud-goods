@@ -440,11 +440,12 @@ spring:
       read-timeout: 30s
     serviceclient:
       taotao-cloud-sys:
-        base-url: lb://taotao-cloud-sys
+        #base-url: lb://taotao-cloud-sys
+        base-url: http://127.0.0.1:33331
         connectTimeout: 30s
         readTimeout: 30s
-        defaultHeader:
-          Authorization: "Bearer 123"
+        #defaultHeader:
+        #  Authorization: "Bearer 123"
       stackoverflow:
         base-url: https://api.stackexchange.com/2.3
         connectTimeout: 30s

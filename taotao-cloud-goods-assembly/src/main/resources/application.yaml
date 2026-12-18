@@ -2,4 +2,4 @@ spring:
   profiles:
     active: @activeProfile@
 
-remote-ip: 172.20.197.151
+remote-ip: 172.26.55.149

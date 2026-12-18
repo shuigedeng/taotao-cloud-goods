@@ -96,15 +96,15 @@ public class ClientFacadeConfiguration {
 			//		});
 			//});
 
-			// GitHub 组特定配置
 			groups
 				.filterByName(SYS_GROUP)
 				.forEachClient((group, builder) -> {
 					String name = group.name();
 
 					builder
-						.baseUrl("lb://taotao-cloud-sys")
-						.defaultHeader("Authorization", "Bearer 1111")
+						//.baseUrl("lb://taotao-cloud-sys")
+						.baseUrl("http://127.0.0.1:33331")
+						//.defaultHeader("Authorization", "Bearer 1111")
 						.requestInterceptor(new LogClientHttpRequestInterceptor())
 						.requestInterceptor(new TraceClientHttpRequestInterceptor(openTelemetry))
 						.defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {

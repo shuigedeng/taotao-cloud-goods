@@ -17,9 +17,6 @@ import java.math.BigDecimal;
 @Data
 @Configuration(proxyBeanMethods = false)
 @ConfigurationProperties(prefix = "taotao.cloud.goods.payment")
-@EnableConfigurationProperties({
-	PaymentProperties.class
-})
 public class PaymentProperties {
 
 	private int maxRetryTimes;

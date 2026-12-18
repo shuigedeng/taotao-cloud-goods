@@ -15,9 +15,6 @@ import org.springframework.context.annotation.Configuration;
 @Data
 @Configuration(proxyBeanMethods = false)
 @ConfigurationProperties(prefix = "taotao.cloud.goods")
-@EnableConfigurationProperties({
-	GoodsProperties.class,
-})
 public class GoodsProperties {
 
 	private String no;

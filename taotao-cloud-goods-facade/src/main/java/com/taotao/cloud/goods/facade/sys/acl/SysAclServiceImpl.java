@@ -68,6 +68,8 @@ public class SysAclServiceImpl extends AclBaseService implements SysAclService, 
 		request.setOrderNo("1111");
 
 		Request<DictApiQuery> apiRequest = Request.from(DictApiQueryBuilder.builder().code("123").build());
+		apiRequest.setBizNo("1111");
+		apiRequest.setOrderNo("1111");
 		GatewayResponse<DictApiResponse> dictApiResponse = sysInvoker.queryWithApi(makeRequest(apiRequest));
 
 		DictGrpcQuery grpcRequest = DictGrpcQuery.newBuilder().setCode("123").build();

@@ -16,7 +16,6 @@ import org.springframework.context.annotation.Configuration;
 @Data
 @Configuration(proxyBeanMethods = false)
 @ConfigurationProperties(prefix = "taotao.cloud.goods.channel")
-@EnableConfigurationProperties({ChannelProperties.class})
 public class ChannelProperties {
 
 	private int id;
