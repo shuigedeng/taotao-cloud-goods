@@ -1,8 +1,8 @@
 package com.taotao.cloud.goods.infrastructure.configuration.client;
 
-import com.taotao.boot.web.httpexchange.LogClientHttpRequestInterceptor;
+import com.taotao.boot.web.httpexchange.interceptor.LogClientHttpRequestInterceptor;
 import com.taotao.boot.web.httpexchange.ServiceCallException;
-import com.taotao.boot.web.httpexchange.TraceClientHttpRequestInterceptor;
+import com.taotao.boot.web.httpexchange.interceptor.TraceClientHttpRequestInterceptor;
 import io.opentelemetry.api.OpenTelemetry;
 import org.springframework.boot.restclient.RestClientCustomizer;
 import org.springframework.context.annotation.Bean;
@@ -105,14 +105,12 @@ public class ClientFacadeConfiguration {
 						//.baseUrl("lb://taotao-cloud-sys")
 						.baseUrl("http://127.0.0.1:33331")
 						//.defaultHeader("Authorization", "Bearer 1111")
-						.requestInterceptor(new LogClientHttpRequestInterceptor())
 						.requestInterceptor(new TraceClientHttpRequestInterceptor(openTelemetry))
+						.requestInterceptor(new LogClientHttpRequestInterceptor())
 						.defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {
 							// 自定义错误处理
 							String errorBody = new String(response.getBody().readAllBytes());
-							throw new ServiceCallException(
-								"调用服务失败: " + response.getStatusCode() + " - " + errorBody
-							);
+							throw new ServiceCallException("调用服务失败: " + response.getStatusCode() + " - " + errorBody);
 						})
 						.build();
 				});
