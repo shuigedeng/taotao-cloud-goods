@@ -45,18 +45,18 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "内部服务端-商品CommandAPI", description = "内部服务端-商品CommandAPI")
 public class GoodsCommandApiController extends InternalController implements GoodsCommandApi {
 
-    @Override
 	@Operation(summary = "根据父id获取商品分类列表", description = "根据父id获取商品分类列表111")
 	@RequestLogger
+    @Override
     public Response<GoodsApiResponse> updateGoods(@Valid @RequestBody Request<GoodsApiCommand> request) {
-        return null;
+        return Response.empty();
     }
 
-    @Override
 	@Operation(summary = "根据父id获取商品分类列表", description = "根据父id获取商品分类列表222")
 	@RequestLogger
+    @Override
     public Response<GoodsApiResponse> underStoreGoods(@Valid @RequestBody Request<GoodsApiCommand> request) {
-        return null;
+		return Response.empty();
     }
 
 

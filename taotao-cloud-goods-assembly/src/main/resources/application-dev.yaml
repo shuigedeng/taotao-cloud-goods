@@ -91,7 +91,6 @@ redisson:
     database: 3     #尝试连接的数据库编号。
     dns_monitoring_interval: 5000     #用来指定检查节点DNS变化的时间间隔。使用的时候应该确保JVM里的DNS数据的缓存时间保持在足够低的范围才有意义。用-1来禁用该功能。
 
-
 arthas:
   # telnetPort、httpPort为 -1 ，则不listen telnet端口，为 0 ，则随机telnet端口
   # 如果是防止一个机器上启动多个 arthas端口冲突。可以配置为随机端口，或者配置为 -1，并且通过tunnel server来使用arthas。
@@ -1239,7 +1238,6 @@ mybatis-plus:
     logPrefix: "dao."  #打印sql语句
   configuration-properties:
     CONSTANT_CIPHER_TEXT: taotao-cloud
-
 
 management:
   httpexchanges:
